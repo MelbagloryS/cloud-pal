@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Pal | Weather</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Cloud Pal</h1>
+    <p class="tag">Tell me a city and I will tell you the sky!</p>
+
+    <form id="search" class="search">
+      <label for="city" class="sr">City name</label>
+      <input id="city" type="text" placeholder="Try Chennai..." autocomplete="off" required>
+      <button type="submit">Go!</button>
+    </form>
+
+    <p id="msg" class="msg" role="alert"></p>
+
+    <section id="recent" class="recent" hidden>
+      <h2>Recent searches</h2>
+      <div id="chips" class="chips"></div>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <div class="card now">
+        <svg id="mascot" class="mascot" viewBox="0 0 200 160" role="img" aria-label="Cloud mascot" data-mood="clear">
+          <g class="sun"><circle cx="150" cy="40" r="26" fill="#FFD23F" stroke="#4A3B3B" stroke-width="4"/></g>
+          <path d="M55 120 C25 120 20 78 52 74 C54 48 90 38 108 58 C130 44 160 62 152 88 C176 92 176 120 148 120 Z" fill="#fff" stroke="#4A3B3B" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="86" cy="92" r="5" fill="#4A3B3B"/><circle cx="122" cy="92" r="5" fill="#4A3B3B"/>
+          <ellipse cx="72" cy="104" rx="7" ry="4.5" fill="#FFB3C7"/><ellipse cx="136" cy="104" rx="7" ry="4.5" fill="#FFB3C7"/>
+          <path class="smile" d="M95 100 Q104 110 113 100" fill="none" stroke="#4A3B3B" stroke-width="4" stroke-linecap="round"/>
+          <path class="sad" d="M95 108 Q104 99 113 108" fill="none" stroke="#4A3B3B" stroke-width="4" stroke-linecap="round"/>
+          <g class="drops" fill="#6EC1F7" stroke="#4A3B3B" stroke-width="2.5">
+            <path d="M70 132 q5 8 0 12 q-5 -4 0 -12z"/><path d="M104 136 q5 8 0 12 q-5 -4 0 -12z"/><path d="M138 132 q5 8 0 12 q-5 -4 0 -12z"/>
+          </g>
+          <g class="flakes" fill="#fff" stroke="#4A3B3B" stroke-width="2.5">
+            <circle cx="70" cy="138" r="5"/><circle cx="104" cy="144" r="5"/><circle cx="138" cy="138" r="5"/>
+          </g>
+        </svg>
+        <h2 id="place" class="place"></h2>
+        <p id="temp" class="temp"></p>
+        <p id="desc" class="desc"></p>
+        <div class="hum">
+          <span>Humidity <strong id="hum-val"></strong></span>
+          <div class="bar"><div id="hum-fill" class="fill"></div></div>
+        </div>
+      </div>
+
+      <h2 class="sub">Next 5 days</h2>
+      <ul id="days" class="days"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
