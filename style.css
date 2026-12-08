@@ -1,0 +1,53 @@
+:root{
+  --bg:#FFF4D6; --ink:#4A3B3B; --card:#fff;
+  --sky:#BDE3FF; --peach:#FFC9B5; --mint:#C5F0D8; --pink:#FFD3E2;
+  --head:"Fredoka",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:600 1rem/1.5 var(--body);min-height:100vh;
+  background-image:radial-gradient(#F6E3A8 2px,transparent 2px);background-size:22px 22px}
+.sr{position:absolute;left:-999px}
+.app{max-width:34rem;margin:0 auto;padding:2rem 1.2rem 3rem;text-align:center}
+h1{font:600 clamp(2.4rem,9vw,3.4rem)/1 var(--head)}
+.tag{margin:.4rem 0 1.4rem}
+
+/* sticker look: thick outline + offset shadow */
+.search input,.search button,.card,.days li,.chips button{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.search{display:flex;gap:.7rem}
+.search input{flex:1;min-width:0;padding:.8rem 1.1rem;border-radius:999px;font:inherit;background:#fff;color:var(--ink)}
+.search button{padding:.8rem 1.4rem;border-radius:999px;background:var(--peach);font:600 1.1rem var(--head);color:var(--ink);cursor:pointer}
+.search button:active,.chips button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+:focus-visible{outline:3px dashed #E8590C;outline-offset:3px}
+
+.msg{min-height:1.5rem;margin:1rem 0 .4rem;font-weight:800;color:#C2255C}
+.recent h2,.sub{font:500 1.15rem var(--head);margin:.4rem 0 .6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1.4rem}
+.chips button{padding:.3rem .9rem;border-radius:999px;background:var(--mint);font:inherit;color:var(--ink);cursor:pointer}
+
+.card{background:var(--card);border-radius:28px;padding:1.2rem 1.4rem 1.6rem;margin-top:.6rem}
+.now{background:var(--sky)}
+.mascot{width:min(14rem,70%);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.place{font:600 1.7rem/1.2 var(--head)}
+.temp{font:600 4.2rem/1.1 var(--head)}
+.desc{text-transform:capitalize;font-weight:800;margin-bottom:1rem}
+.hum{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:.6rem 1rem}
+.bar{height:14px;border:3px solid var(--ink);border-radius:99px;background:#fff;margin-top:.4rem;overflow:hidden}
+.fill{height:100%;width:0;background:#6EC1F7;transition:width .6s}
+
+.days{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(5rem,1fr));gap:.8rem}
+.days li{background:var(--pink);border-radius:22px;padding:.7rem .3rem}
+.days li:nth-child(even){background:var(--mint)}
+.days .d{font:600 1rem var(--head)}.days .e{font-size:1.8rem}.days .t{font-size:.9rem}
+
+/* mascot moods: JS sets data-mood on the svg */
+.sun,.sad,.drops,.flakes{display:none}
+[data-mood=clear] .sun,[data-mood=rain] .sad,[data-mood=storm] .sad,[data-mood=snow] .sad{display:block}
+[data-mood=rain] .drops,[data-mood=storm] .drops{display:block}
+[data-mood=snow] .flakes{display:block}
+[data-mood=rain] .smile,[data-mood=storm] .smile,[data-mood=snow] .smile{display:none}
+.drops path,.flakes circle{animation:fall 1.2s linear infinite}
+.drops path:nth-child(2),.flakes circle:nth-child(2){animation-delay:.4s}
+.drops path:nth-child(3),.flakes circle:nth-child(3){animation-delay:.8s}
+@keyframes fall{from{transform:translateY(-6px);opacity:0}30%{opacity:1}to{transform:translateY(10px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
